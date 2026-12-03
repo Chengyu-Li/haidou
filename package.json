@@ -11,8 +11,9 @@
     "typecheck": "tsc --noEmit",
     "build:names": "node scripts/build-names.mjs",
     "build:items": "node scripts/build-items.mjs",
+    "build:fallback": "node scripts/fetch-fallback.mjs",
     "fetch:spells": "node scripts/fetch-spells.mjs",
-    "build:data": "npm run build:names && npm run build:items && npm run fetch:spells"
+    "build:data": "npm run build:names && npm run build:items && npm run fetch:spells && npm run build:fallback"
   },
   "dependencies": {
     "react": "^19.3.1",

@@ -90,6 +90,7 @@ export default function App() {
       tiers={tiers}
       tierMap={tierMap}
       tierLoading={tiersState.loading}
+      tierStale={tiersState.data?.stale}
       tierError={tiersState.error}
       onRefresh={() => setRefreshNonce((n) => n + 1)}
     />

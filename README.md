@@ -56,7 +56,8 @@ npm run preview
 npm run build:names    # DDragon zh_CN + data/aliases.csv + 拼音 → public/data/names.json
 npm run build:items    # DDragon item.json → public/data/items.json
 npm run fetch:spells   # OP.GG build 页 → public/data/spells.json（约 5–10 分钟，1 req/s，可断点续跑）
-npm run build:data     # 以上三个
+npm run build:fallback # OP.GG 梯队快照 → public/data/opgg-tiers-fallback.json
+npm run build:data     # 以上四个
 ```
 
 外号表在 `data/aliases.csv`，一行一个别名：

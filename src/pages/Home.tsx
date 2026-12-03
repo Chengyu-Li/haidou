@@ -11,6 +11,7 @@ export function Home({
   tiers,
   tierMap,
   tierLoading,
+  tierStale,
   tierError,
   onRefresh,
 }: {
@@ -18,6 +19,7 @@ export function Home({
   tiers?: OpggTier[];
   tierMap: Map<number, TierInfo>;
   tierLoading: boolean;
+  tierStale?: boolean;
   tierError?: Error;
   onRefresh: () => void;
 }) {
@@ -56,6 +58,12 @@ export function Home({
         {tierError && (
           <div className="banner banner-warn" role="status">
             OP.GG 梯队暂时拉不到（{tierError.message}）。搜索和英雄页仍可用，稍后再试或点右上角刷新。
+          </div>
+        )}
+
+        {tierStale && !tierError && (
+          <div className="banner banner-warn" role="status">
+            OP.GG 实时数据暂不可用，当前显示上次成功或构建时快照。点右上角刷新重试。
           </div>
         )}
 

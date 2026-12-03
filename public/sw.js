@@ -14,6 +14,7 @@ self.addEventListener('install', (event) => {
         './data/names.json',
         './data/items.json',
         './data/spells.json',
+        './data/opgg-tiers-fallback.json',
         './icons/icon.svg',
         './icons/icon-192.png',
         './icons/icon-512.png',

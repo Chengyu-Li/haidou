@@ -1,4 +1,4 @@
-import { getJson } from './cache';
+import { getJson, type CachedResult } from './cache';
 import { stripTags } from './ddragon';
 import type {
   AugmentView,
@@ -12,13 +12,57 @@ const BASE = 'https://lol-api-champion.op.gg';
 const TIER_TTL = 10 * 60 * 1000;
 const META_TTL = 24 * 60 * 60 * 1000;
 
-export function fetchTiers(opts?: { force?: boolean; signal?: AbortSignal }) {
-  return getJson<{ data: OpggTier[] }>({
-    key: 'opgg:tiers',
-    url: `${BASE}/api/contents/tiers?type=aram_mayhem&hl=zh_CN`,
-    ttl: TIER_TTL,
-    ...opts,
-  });
+interface TierFallback {
+  generatedAt: string;
+  patch: string;
+  source: string;
+  data: OpggTier[];
+}
+
+let fallbackPromise: Promise<TierFallback | null> | null = null;
+
+function loadTierFallback(): Promise<TierFallback | null> {
+  if (!fallbackPromise) {
+    fallbackPromise = (async () => {
+      try {
+        const res = await fetch(new URL('data/opgg-tiers-fallback.json', document.baseURI), {
+          cache: 'no-cache',
+        });
+        if (!res.ok) return null;
+        const data = (await res.json()) as TierFallback;
+        return Array.isArray(data.data) && data.data.length > 100 ? data : null;
+      } catch {
+        return null;
+      }
+    })();
+  }
+  return fallbackPromise;
+}
+
+export async function fetchTiers(opts?: {
+  force?: boolean;
+  signal?: AbortSignal;
+}): Promise<CachedResult<{ data: OpggTier[] }>> {
+  try {
+    return await getJson<{ data: OpggTier[] }>({
+      key: 'opgg:tiers',
+      url: `${BASE}/api/contents/tiers?type=aram_mayhem&hl=zh_CN`,
+      ttl: TIER_TTL,
+      retries: 2,
+      ...opts,
+    });
+  } catch (err) {
+    if (opts?.signal?.aborted) throw err;
+    const fallback = await loadTierFallback();
+    if (fallback) {
+      return {
+        data: { data: fallback.data },
+        fetchedAt: Date.parse(fallback.generatedAt) || Date.now(),
+        stale: true,
+      };
+    }
+    throw err;
+  }
 }
 
 export function fetchAugmentMeta(opts?: { force?: boolean; signal?: AbortSignal }) {
