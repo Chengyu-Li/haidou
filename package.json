@@ -1,0 +1,30 @@
+{
+  "name": "haidou-helper",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "海斗速查 — 英雄联盟海克斯大乱斗中文助手",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "build:names": "node scripts/build-names.mjs",
+    "build:items": "node scripts/build-items.mjs",
+    "fetch:spells": "node scripts/fetch-spells.mjs",
+    "build:data": "npm run build:names && npm run build:items && npm run fetch:spells"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "pinyin-pro": "^3.29.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}
